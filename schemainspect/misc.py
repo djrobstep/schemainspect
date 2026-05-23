@@ -1,7 +1,7 @@
 import inspect
+from importlib import import_module
+from pathlib import Path
 from reprlib import recursive_repr
-
-from pkg_resources import resource_stream as pkg_resource_stream
 
 
 def connection_from_s_or_c(s_or_c):  # pragma: no cover
@@ -72,7 +72,9 @@ def external_caller():
 
 def resource_stream(subpath):
     module_name = external_caller()
-    return pkg_resource_stream(module_name, subpath)
+    module = import_module(module_name)
+    package_path = Path(module.__file__).parent
+    return (package_path / subpath).open("rb")
 
 
 def resource_text(subpath):
