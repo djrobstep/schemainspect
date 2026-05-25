@@ -55,3 +55,27 @@ Install with [pip](https://pip.pypa.io):
 To install psycopg2 (the PostgreSQL driver) at the same time as well:
 
     $ pip install schemainspect[pg]
+
+
+## Development setup
+
+The project uses [Poetry](https://python-poetry.org/) for development
+dependencies and packaging. The checked-in `tox.ini` is historical and does
+not describe the current development workflow.
+
+Install the development dependencies with:
+
+    $ poetry install
+
+The PostgreSQL tests expect a local server on `localhost`. The test fixtures
+create temporary databases through `sqlbag.temporary_database()`, so the local
+PostgreSQL role used by the tests needs permission to create and drop
+databases without an interactive password prompt. The CircleCI configuration
+uses trust authentication for its disposable PostgreSQL service and creates a
+`postgres` role before running the suite.
+
+Common development commands are:
+
+    $ poetry run make lint
+    $ poetry run make test
+    $ poetry run python -m pre_commit run --all-files
